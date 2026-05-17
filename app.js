@@ -21,6 +21,7 @@ const timerDisplay = document.querySelector("#timerDisplay");
 const startPauseButton = document.querySelector("#startPauseButton");
 const resetButton = document.querySelector("#resetButton");
 const currentTaskText = document.querySelector("#currentTaskText");
+const exportButton = document.querySelector("#exportButton");
 
 render();
 updateTimerDisplay();
@@ -80,6 +81,8 @@ resetButton.addEventListener("click", () => {
   remainingSeconds = timerDurations[state.mode];
   updateTimerDisplay();
 });
+
+exportButton.addEventListener("click", exportTasksToDocument);
 
 function render() {
   renderTasks();
@@ -168,6 +171,38 @@ function filteredTasks() {
   }
 
   return state.tasks;
+}
+
+
+function exportTasksToDocument() {
+  if (state.tasks.length === 0) {
+    window.alert("目前沒有待辦可以匯出。");
+    return;
+  }
+
+  const now = new Date();
+  const createdAt = now.toLocaleString("zh-TW", { hour12: false });
+  const rows = state.tasks
+    .map((task, index) => `${index + 1}. [${task.done ? "已完成" : "未完成"}] ${task.title}`)
+    .join("\n");
+
+  const content = [
+    "Focus List 待辦清單",
+    `匯出時間：${createdAt}`,
+    "",
+    rows,
+  ].join("\n");
+
+  const blob = new Blob([content], { type: "application/msword;charset=utf-8" });
+  const link = document.createElement("a");
+  const stamp = now.toISOString().slice(0, 10);
+
+  link.href = URL.createObjectURL(blob);
+  link.download = `focus-list-${stamp}.doc`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(link.href);
 }
 
 function toggleTask(id) {
