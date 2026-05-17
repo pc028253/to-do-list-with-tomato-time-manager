@@ -361,3 +361,13 @@ h2 {
     display: grid;
   }
 }
+
+.export-button {
+  margin-left: auto;
+  background: rgba(47, 111, 115, 0.08);
+  color: var(--accent-dark);
+}
+
+.export-button:hover {
+  background: rgba(47, 111, 115, 0.2);
+}
