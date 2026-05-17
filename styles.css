@@ -1,0 +1,363 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f0e8;
+  --panel: #fffaf2;
+  --panel-strong: #ffffff;
+  --ink: #20231f;
+  --muted: #717568;
+  --line: #dfd6c8;
+  --accent: #2f6f73;
+  --accent-dark: #24565a;
+  --accent-soft: #d8ece8;
+  --warm: #d98746;
+  --shadow: 0 22px 70px rgba(46, 42, 34, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(47, 111, 115, 0.12), transparent 34%),
+    linear-gradient(315deg, rgba(217, 135, 70, 0.15), transparent 36%),
+    var(--bg);
+  color: var(--ink);
+  font-family:
+    Inter, "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(1120px, calc(100vw - 32px));
+  min-height: 100vh;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 24px;
+  align-items: center;
+  padding: 32px 0;
+}
+
+.todo-panel,
+.timer-card {
+  border: 1px solid rgba(32, 35, 31, 0.08);
+  background: rgba(255, 250, 242, 0.86);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.todo-panel {
+  min-height: 680px;
+  border-radius: 8px;
+  padding: 28px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 4vw, 4rem);
+  line-height: 0.95;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+.progress-pill {
+  min-width: 112px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 12px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.68);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.task-form {
+  display: grid;
+  grid-template-columns: 1fr 48px;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.task-form input {
+  min-width: 0;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-strong);
+  color: var(--ink);
+  outline: none;
+  padding: 0 15px;
+}
+
+.task-form input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(47, 111, 115, 0.13);
+}
+
+.task-form button,
+.primary-action {
+  border: 0;
+  background: var(--accent);
+  color: white;
+  font-weight: 800;
+}
+
+.task-form button {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  font-size: 1.5rem;
+}
+
+.filter-row,
+.mode-switch {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-row {
+  margin-bottom: 18px;
+}
+
+.filter-button,
+.mode-button,
+.ghost-action {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.filter-button {
+  min-height: 38px;
+  padding: 0 14px;
+}
+
+.filter-button.active,
+.mode-button.active {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.task-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 28px;
+  color: var(--muted);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.task-item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+  gap: 10px;
+  align-items: center;
+  min-height: 56px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+  background: rgba(255, 255, 255, 0.74);
+}
+
+.task-item.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(47, 111, 115, 0.12);
+}
+
+.task-item.done .task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.check-button,
+.delete-button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 8px;
+}
+
+.check-button {
+  border: 1px solid var(--line);
+  background: white;
+  color: transparent;
+}
+
+.task-item.done .check-button {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+.task-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font-weight: 800;
+}
+
+.delete-button {
+  border: 0;
+  background: transparent;
+  color: #a35b42;
+  font-size: 1.2rem;
+}
+
+.timer-panel {
+  display: flex;
+  align-items: center;
+}
+
+.timer-card {
+  width: 100%;
+  border-radius: 8px;
+  padding: 28px;
+}
+
+.mode-switch {
+  margin: 22px 0 26px;
+}
+
+.mode-button {
+  flex: 1 1 92px;
+  min-height: 40px;
+  padding: 0 10px;
+}
+
+.timer-face {
+  display: grid;
+  width: min(300px, 100%);
+  aspect-ratio: 1;
+  place-items: center;
+  margin: 0 auto 24px;
+  border: 12px solid var(--accent-soft);
+  border-radius: 50%;
+  background: radial-gradient(circle, white 0 58%, rgba(216, 236, 232, 0.45) 59%);
+}
+
+.timer-face span {
+  font-size: clamp(3.1rem, 8vw, 4.6rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.timer-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.primary-action,
+.ghost-action {
+  min-height: 48px;
+  border-radius: 8px;
+}
+
+.primary-action:hover,
+.task-form button:hover {
+  background: var(--accent-dark);
+}
+
+.focus-target {
+  display: grid;
+  gap: 5px;
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.focus-target span {
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.focus-target strong {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 820px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .todo-panel {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-shell {
+    width: min(100vw - 20px, 1120px);
+    padding: 10px 0;
+    gap: 12px;
+  }
+
+  .todo-panel,
+  .timer-card {
+    padding: 18px;
+  }
+
+  .panel-header,
+  .timer-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-header {
+    display: grid;
+  }
+}

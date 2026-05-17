@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus List</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="todo-panel" aria-labelledby="todo-title">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Today</p>
+            <h1 id="todo-title">Focus List</h1>
+          </div>
+          <div class="progress-pill" id="progressText">0 / 0 done</div>
+        </div>
+
+        <form class="task-form" id="taskForm">
+          <input
+            id="taskInput"
+            type="text"
+            maxlength="80"
+            placeholder="新增一件今天要完成的事"
+            autocomplete="off"
+          />
+          <button type="submit" aria-label="新增待辦">+</button>
+        </form>
+
+        <div class="filter-row" role="group" aria-label="待辦篩選">
+          <button class="filter-button active" type="button" data-filter="all">全部</button>
+          <button class="filter-button" type="button" data-filter="active">未完成</button>
+          <button class="filter-button" type="button" data-filter="done">已完成</button>
+        </div>
+
+        <ul class="task-list" id="taskList" aria-live="polite"></ul>
+      </section>
+
+      <section class="timer-panel" aria-labelledby="timer-title">
+        <div class="timer-card">
+          <p class="eyebrow">Pomodoro</p>
+          <h2 id="timer-title">番茄鐘</h2>
+
+          <div class="mode-switch" role="group" aria-label="計時模式">
+            <button class="mode-button active" type="button" data-mode="focus">專注 25</button>
+            <button class="mode-button" type="button" data-mode="short">休息 5</button>
+            <button class="mode-button" type="button" data-mode="long">長休 15</button>
+          </div>
+
+          <div class="timer-face" aria-live="polite">
+            <span id="timerDisplay">25:00</span>
+          </div>
+
+          <div class="timer-actions">
+            <button class="primary-action" id="startPauseButton" type="button">開始</button>
+            <button class="ghost-action" id="resetButton" type="button">重設</button>
+          </div>
+
+          <div class="focus-target">
+            <span>目前專注</span>
+            <strong id="currentTaskText">選一個待辦開始</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
