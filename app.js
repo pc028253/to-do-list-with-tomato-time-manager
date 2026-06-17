@@ -6,6 +6,56 @@ const timerDurations = {
   long: 15 * 60,
 };
 
+function createFallbackState() {
+  return {
+    tasks: [],
+    filter: "all",
+    mode: "focus",
+    selectedTaskId: null,
+  };
+}
+
+function getFilteredTasks(tasks, filter) {
+  if (filter === "active") {
+    return tasks.filter((task) => !task.done);
+  }
+
+  if (filter === "done") {
+    return tasks.filter((task) => task.done);
+  }
+
+  return tasks;
+}
+
+function formatTimer(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60).toString().padStart(2, "0");
+  const seconds = (totalSeconds % 60).toString().padStart(2, "0");
+  return `${minutes}:${seconds}`;
+}
+
+function createExportContent(tasks, createdAt) {
+  const rows = tasks
+    .map((task, index) => `${index + 1}. [${task.done ? "已完成" : "未完成"}] ${task.title}`)
+    .join("\n");
+
+  return [
+    "Focus List 待辦清單",
+    `匯出時間：${createdAt}`,
+    "",
+    rows,
+  ].join("\n");
+}
+
+if (typeof module !== "undefined") {
+  module.exports = {
+    createFallbackState,
+    createExportContent,
+    formatTimer,
+    getFilteredTasks,
+  };
+}
+
+if (typeof document !== "undefined") {
 const state = loadState();
 let timerId = null;
 let remainingSeconds = timerDurations[state.mode];
@@ -162,15 +212,7 @@ function renderCurrentTask() {
 }
 
 function filteredTasks() {
-  if (state.filter === "active") {
-    return state.tasks.filter((task) => !task.done);
-  }
-
-  if (state.filter === "done") {
-    return state.tasks.filter((task) => task.done);
-  }
-
-  return state.tasks;
+  return getFilteredTasks(state.tasks, state.filter);
 }
 
 
@@ -182,16 +224,7 @@ function exportTasksToDocument() {
 
   const now = new Date();
   const createdAt = now.toLocaleString("zh-TW", { hour12: false });
-  const rows = state.tasks
-    .map((task, index) => `${index + 1}. [${task.done ? "已完成" : "未完成"}] ${task.title}`)
-    .join("\n");
-
-  const content = [
-    "Focus List 待辦清單",
-    `匯出時間：${createdAt}`,
-    "",
-    rows,
-  ].join("\n");
+  const content = createExportContent(state.tasks, createdAt);
 
   const blob = new Blob([content], { type: "application/msword;charset=utf-8" });
   const link = document.createElement("a");
@@ -254,10 +287,9 @@ function stopTimer() {
 }
 
 function updateTimerDisplay() {
-  const minutes = Math.floor(remainingSeconds / 60).toString().padStart(2, "0");
-  const seconds = (remainingSeconds % 60).toString().padStart(2, "0");
-  timerDisplay.textContent = `${minutes}:${seconds}`;
-  document.title = `${minutes}:${seconds} Focus List`;
+  const displayText = formatTimer(remainingSeconds);
+  timerDisplay.textContent = displayText;
+  document.title = `${displayText} Focus List`;
 }
 
 function playChime() {
@@ -278,12 +310,7 @@ function playChime() {
 }
 
 function loadState() {
-  const fallback = {
-    tasks: [],
-    filter: "all",
-    mode: "focus",
-    selectedTaskId: null,
-  };
+  const fallback = createFallbackState();
 
   try {
     return { ...fallback, ...JSON.parse(localStorage.getItem(STORAGE_KEY)) };
@@ -294,4 +321,5 @@ function loadState() {
 
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
 }
