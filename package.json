@@ -1,0 +1,8 @@
+{
+  "name": "to-do-list-with-tomato-time-manager",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
